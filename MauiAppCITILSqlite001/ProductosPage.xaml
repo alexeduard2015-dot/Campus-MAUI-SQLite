@@ -37,10 +37,10 @@
                Keyboard="Numeric"
                VerticalOptions="Center"  />
 
-        <Label Text="Categoria"></Label>
-        <Entry x:Name="txtCategoria" 
-               Placeholder="Ingrese la Categoria"
-               VerticalOptions="Center"  />
+        <Picker x:Name="pickerCategoria" 
+                Title="Seleccione la Categoria"
+                ItemDisplayBinding="{Binding Nombre}"
+                VerticalOptions="Center"  />
 
         <HorizontalStackLayout
             VerticalOptions="Center" 

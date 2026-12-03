@@ -2,13 +2,13 @@ using MauiAppCITILSqlite001.Entidades;
 
 namespace MauiAppCITILSqlite001;
 
-public partial class Categorias : ContentPage
+public partial class CategoriasPage : ContentPage
 {
     private string nombreBdd = "inventario.db";
     private Persistencia.Categorias categorias;
     private Persistencia.Productos productos;
 
-    public Categorias()
+    public CategoriasPage()
 	{
 		InitializeComponent();
         categorias = new Persistencia.Categorias(nombreBdd);

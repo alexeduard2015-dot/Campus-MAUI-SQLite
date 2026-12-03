@@ -6,12 +6,16 @@ namespace MauiAppCITILSqlite001;
 public partial class ProductosPage : ContentPage
 {
     Productos productos;
+    Persistencia.Categorias categorias;
+    List<Categoria> listaCategorias;
 
     public ProductosPage(Producto producto, string nombreBdd)
 	{
 		InitializeComponent();
 
         productos = new Productos(nombreBdd);
+        categorias = new Persistencia.Categorias(nombreBdd);
+        listaCategorias = categorias.Leer();
 
         if (producto != null)
         {
@@ -21,7 +25,8 @@ public partial class ProductosPage : ContentPage
             txtDescripcion.Text = producto.Descripcion;
             txtPrecio.Text = producto.Precio.ToString();
             txtStock.Text = producto.Stock.ToString();
-            txtCategoria.Text = producto.CategoriaId.ToString();
+            pickerCategoria.ItemsSource = listaCategorias;
+            pickerCategoria.SelectedItem = listaCategorias.FirstOrDefault(c => c.Id == producto.CategoriaId);
         }
         else
         {
@@ -31,7 +36,7 @@ public partial class ProductosPage : ContentPage
             txtDescripcion.Text = "";
             txtPrecio.Text = "";
             txtStock.Text = "";
-            txtCategoria.Text = "";
+            pickerCategoria.ItemsSource = listaCategorias;
         }
     }
 
@@ -45,7 +50,7 @@ public partial class ProductosPage : ContentPage
                 txtDescripcion.Text = producto.Descripcion;
                 txtPrecio.Text = producto.Precio.ToString();
                 txtStock.Text = producto.Stock.ToString();
-                txtCategoria.Text = producto.CategoriaId.ToString();
+                pickerCategoria.SelectedItem = listaCategorias.FirstOrDefault(c => c.Id == producto.CategoriaId);
             }
             else
             {
@@ -66,7 +71,7 @@ public partial class ProductosPage : ContentPage
                 txtDescripcion.Text,
                 double.Parse(txtPrecio.Text),
                 int.Parse(txtStock.Text),
-                int.Parse(txtCategoria.Text)
+                ((Categoria)pickerCategoria.SelectedItem).Id
             );
 
             txtId.Text = nuevoProducto.Id.ToString();
@@ -87,7 +92,7 @@ public partial class ProductosPage : ContentPage
                 txtDescripcion.Text,
                 double.Parse(txtPrecio.Text),
                 int.Parse(txtStock.Text),
-                int.Parse(txtCategoria.Text)
+                ((Categoria)pickerCategoria.SelectedItem).Id
             );
 
             if (actualizado)
@@ -112,7 +117,7 @@ public partial class ProductosPage : ContentPage
                 txtDescripcion.Text = "";
                 txtPrecio.Text = "";
                 txtStock.Text = "";
-                txtCategoria.Text = "";
+                pickerCategoria.SelectedItem = null;
                 DisplayAlertAsync("Proceso Ok", "Producto eliminado correctamente", "OK");
             }
             else

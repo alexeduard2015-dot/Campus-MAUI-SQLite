@@ -13,7 +13,7 @@ namespace MauiAppCITILSqlite001
         {
             // iniciar la app con la pagina de categorias
             // usando pila de navegacion
-            return new Window(new NavigationPage(new Categorias()));
+            return new Window(new NavigationPage(new CategoriasPage()));
         }
     }
 }
