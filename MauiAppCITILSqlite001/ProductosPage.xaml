@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppCITILSqlite001.ProductosPage"
+             Title="ProductosPage">
+    <VerticalStackLayout>
+        <Label 
+            Text="CRUD de Productos"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+
+        <Label Text="Id"></Label>
+        <Entry x:Name="txtId" 
+               Placeholder="Ingrese el Id"
+               Keyboard="Numeric"
+               VerticalOptions="Center"  />
+        
+        <Label Text="Nombre"></Label>
+        <Entry x:Name="txtNombre" 
+               Placeholder="Ingrese el Nombre"
+               VerticalOptions="Center"  />
+        
+        <Label Text="Descripcion"></Label>
+        <Entry x:Name="txtDescripcion" 
+               Placeholder="Ingrese la Descripcion"
+               VerticalOptions="Center"  />
+        
+        <Label Text="Precio"></Label>
+        <Entry x:Name="txtPrecio" 
+               Placeholder="Ingrese el Precio"
+               Keyboard="Numeric"
+               VerticalOptions="Center"  />
+        
+        <Label Text="Stock"></Label>
+        <Entry x:Name="txtStock" 
+               Placeholder="Ingrese el Stock"
+               Keyboard="Numeric"
+               VerticalOptions="Center"  />
+
+        <Label Text="Categoria"></Label>
+        <Entry x:Name="txtCategoria" 
+               Placeholder="Ingrese la Categoria"
+               VerticalOptions="Center"  />
+
+        <HorizontalStackLayout
+            VerticalOptions="Center" 
+            HorizontalOptions="Center">
+            
+            <Button 
+                x:Name="cmdConsultar"
+                Text="Consultar"
+                Clicked="cmdConsultar_Clicked"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" />
+            <Button 
+                x:Name="cmdInsertar"
+                Text="Insertar"
+                Clicked="cmdInsertar_Clicked"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" />
+
+            <Button 
+                x:Name="cmdActualizar"
+                Text="Actualizar"
+                Clicked="cmdActualizar_Clicked"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" />
+
+            <Button 
+                x:Name="cmdEliminar"
+                Text="Eliminar"
+                Clicked="cmdEliminar_Clicked"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" />
+            
+            <Button 
+                x:Name="cmdVolver"
+                Text="Volver"
+                Clicked="cmdVolver_Clicked"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" />
+            
+        </HorizontalStackLayout>
+        
+    </VerticalStackLayout>
+</ContentPage>

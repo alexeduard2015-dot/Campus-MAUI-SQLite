@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppCITILSqlite001.Categorias"
+             Title="Categorias">
+    <VerticalStackLayout>
+        <Label 
+            Text="CRUD de Categorias"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+        
+        
+        <Label
+            Text="Id"
+            VerticalOptions="Center" 
+            HorizontalOptions="Start" />
+        <Entry x:Name="txtId" 
+               Placeholder="Ingrese el Id"
+               Keyboard="Numeric"
+               VerticalOptions="Center"  />
+        
+        <Label
+            Text="Nombre"
+            VerticalOptions="Center" 
+            HorizontalOptions="Start" />
+        <Entry x:Name="txtNombre" 
+               Placeholder="Ingrese el Nombre"
+               VerticalOptions="Center"  />
+        
+        <Label
+            Text="Descripcion"
+            VerticalOptions="Center" 
+            HorizontalOptions="Start" />
+        <Entry x:Name="txtDescripcion" 
+               Placeholder="Ingrese la Descripcion"
+               VerticalOptions="Center"  />
+
+        <HorizontalStackLayout
+            VerticalOptions="Center" 
+            HorizontalOptions="Center">
+
+            <Button 
+                x:Name="cmdConsultar"
+                Text="Consultar"
+                Clicked="cmdConsultar_Clicked"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" />
+
+            <Button 
+                x:Name="cmdInsertar"
+                Text="Insertar"
+                Clicked="cmdInsertar_Clicked"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" />
+        
+            <Button 
+                x:Name="cmdActualizar"
+                Text="Actualizar"
+                Clicked="cmdActualizar_Clicked"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" />
+
+            <Button 
+                x:Name="cmdEliminar"
+                Text="Eliminar"
+                Clicked="cmdEliminar_Clicked"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" />
+        </HorizontalStackLayout>
+
+        <CollectionView
+            x:Name="lstProductos"
+            SelectionMode="Single"
+            SelectionChanged="lstProductos_SelectionChanged" >
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame BorderColor="LightGray" CornerRadius="5" Padding="10" Margin="5">
+                        <StackLayout>
+                            <Label Text="{Binding Id}" FontAttributes="Bold" />
+                            <Label Text="{Binding Nombre}" />
+                            <Label Text="{Binding Precio}" />
+                        </StackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        
+        <Button 
+            x:Name="cmdNuevoProducto"
+            Text="Nuevo Producto"
+            Clicked="cmdNuevoProducto_Clicked"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+        
+    </VerticalStackLayout>
+</ContentPage>
