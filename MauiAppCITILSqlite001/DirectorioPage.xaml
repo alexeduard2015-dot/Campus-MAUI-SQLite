@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:model="clr-namespace:MauiAppCITILSqlite001.Persistencia"
+    x:Class="MauiAppCITILSqlite001.DirectorioPage" BackgroundColor="#F6F4ED">
+    <Grid RowDefinitions="Auto,*,Auto" Padding="18,14,18,12" RowSpacing="14" MaximumWidthRequest="800" HorizontalOptions="Fill">
+        <Border BackgroundColor="#163F3A" StrokeThickness="0" StrokeShape="RoundRectangle 20" Padding="20,18">
+            <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="14">
+                <Label Text="CAMPUS  /  DIRECTORIO" FontSize="11" CharacterSpacing="2" FontFamily="OpenSansSemibold" TextColor="#E7C886"/>
+                <Path Grid.Column="1" Aspect="Uniform" WidthRequest="31" HeightRequest="30" Stroke="#E7C886" StrokeThickness="1.8"
+                    Data="M2,11 L16,3 L30,11 Z M4,26 L28,26 M2,30 L30,30 M7,14 L7,23 M13,14 L13,23 M19,14 L19,23 M25,14 L25,23"/>
+                <Label x:Name="Encabezado" Grid.Row="1" Grid.ColumnSpan="2" FontFamily="Georgia" FontSize="32" TextColor="White"/>
+            </Grid>
+        </Border>
+        <Grid Grid.Row="1" RowDefinitions="Auto,*" RowSpacing="8">
+            <Label x:Name="Seccion" FontFamily="OpenSansSemibold" FontSize="16" TextColor="#254741"/>
+            <CollectionView x:Name="Lista" Grid.Row="1" SelectionMode="Single" SelectionChanged="AbrirRegistro">
+                <CollectionView.EmptyView><Label x:Name="Vacio" Text="Todavía no hay registros." TextColor="#495C55" Margin="8,16"/></CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="model:RegistroAcademico">
+                        <Border Stroke="#DADDD3" BackgroundColor="White" StrokeShape="RoundRectangle 14" Padding="16,12" Margin="0,0,0,8">
+                            <Grid ColumnDefinitions="4,*,Auto" ColumnSpacing="12" RowDefinitions="Auto,Auto">
+                                <BoxView Grid.RowSpan="2" WidthRequest="4" CornerRadius="2" Color="#BB9458"/>
+                                <Label Grid.Column="1" Text="{Binding Nombre}" FontFamily="OpenSansSemibold" FontSize="17" TextColor="#193D35"/>
+                                <Label Grid.Row="1" Grid.Column="1" Text="{Binding Resumen}" FontSize="13" TextColor="#52645C"/>
+                                <Label Grid.Column="2" Grid.RowSpan="2" Text="›" FontSize="24" VerticalOptions="Center" TextColor="#537468"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+        <Button x:Name="Nuevo" Grid.Row="2" Clicked="Crear" BackgroundColor="#19594D" TextColor="White" HeightRequest="50" CornerRadius="14"/>
+    </Grid>
+</ContentPage>

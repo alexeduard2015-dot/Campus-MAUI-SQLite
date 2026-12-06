@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+using MauiAppCITILSqlite001.Persistencia;
 
 namespace MauiAppCITILSqlite001
 {
@@ -11,9 +11,12 @@ namespace MauiAppCITILSqlite001
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            // iniciar la app con la pagina de categorias
-            // usando pila de navegacion
-            return new Window(new NavigationPage(new CategoriasPage()));
+            var catalogo = new CatalogoAcademico(Path.Combine(FileSystem.AppDataDirectory, "campus.db"));
+            return new Window(new NavigationPage(new DirectorioPage(catalogo))
+            {
+                BarBackgroundColor = Color.FromArgb("#163F3A"),
+                BarTextColor = Colors.White
+            });
         }
     }
 }
